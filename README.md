@@ -23,7 +23,8 @@ A 3D terrain is built from a heightmap. You fly a camera over it. When you press
 xcode-select --install                 # compilers + make (once)
 brew install glfw opencv pkg-config    # libraries (once)
 
-cd BasicOpenGL-main
+git clone https://github.com/YazanBas/2D-3D-Pose-Estimation.git
+cd 2D-3D-Pose-Estimation
 make run            # build and start with terrain/dataset 2
 make run MAP=1      # ... with terrain/dataset 1
 make selftest       # automatic accuracy test (no interaction needed)
@@ -35,7 +36,8 @@ When the window opens, press **K**: the console prints where the program thinks 
 
 ```bash
 sudo apt install build-essential pkg-config rsync libglfw3-dev libopencv-dev libgl-dev libxi-dev
-cd BasicOpenGL-main
+git clone https://github.com/YazanBas/2D-3D-Pose-Estimation.git
+cd 2D-3D-Pose-Estimation
 make run
 ```
 
@@ -143,7 +145,7 @@ The two map-2 cases that miss are the start pose (12.3 units off; it is 500 unit
 ## Folder layout
 
 ```
-BasicOpenGL-main/
+2D-3D-Pose-Estimation/
 ├── Makefile              build / run / selftest / reset-data / clean
 ├── src/main.cpp          the whole application
 ├── src/7.3.camera.vs/.fs shaders (loaded at run time from ../src/)
@@ -174,7 +176,7 @@ The program always switches to the folder that holds `bin/main`, so it can be st
 |---|---|
 | macOS: *"libglfw.3.dylib" cannot be opened / library load disallowed* | `brew install glfw` (the Makefile then uses Homebrew's GLFW instead of the bundled copy) |
 | `opencv2/opencv.hpp` not found | `brew install opencv pkg-config` (Linux: `libopencv-dev`) |
-| `ERROR: missing res/...` | Build with `make` from the `BasicOpenGL-main` folder (it copies the dataset into `bin/`) |
+| `ERROR: missing res/...` | Run `make` in the folder that holds the Makefile; it copies the dataset into `bin/` |
 | Mouse is stuck in the window | Press **Tab** to free the cursor, **Esc** to quit |
 | "Low confidence" after K | The view is far from every snapshot. Fly lower or towards the middle of the terrain and press K again |
 
